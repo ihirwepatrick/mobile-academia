@@ -1,98 +1,141 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { Image } from 'expo-image';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+
+const menuItems = [
+  {
+    name: 'Margherita Pizza',
+    description: 'San Marzano tomatoes, fresh mozzarella, basil',
+    price: 14.0,
+    image: { uri: 'https://images.unsplash.com/photo-1548365328-9f547fb0953d?w=800&q=80' },
+  },
+  {
+    name: 'Spaghetti Bolognese',
+    description: 'Slow-cooked beef ragù, parmesan',
+    price: 16.0,
+    image: { uri: 'https://images.unsplash.com/photo-1603133872878-684f208fb86a?w=800&q=80' },
+  },
+  {
+    name: 'Caprese Salad',
+    description: 'Heirloom tomato, buffalo mozzarella, basil, balsamic',
+    price: 8.0,
+    image: { uri: 'https://images.unsplash.com/photo-1566843972141-bc31c88c8904?w=800&q=80' },
+  },
+  {
+    name: 'Tiramisu',
+    description: 'Espresso-soaked ladyfingers, mascarpone, cocoa',
+    price: 7.5,
+    image: { uri: 'https://images.unsplash.com/photo-1612198182425-9c4a2c7356a3?w=800&q=80' },
+  },
+  {
+    name: 'Tiramisu',
+    description: 'Espresso-soaked ladyfingers, mascarpone, cocoa',
+    price: 7.5,
+    image: { uri: 'https://images.unsplash.com/photo-1612198182425-9c4a2c7356a3?w=800&q=80' },
+  },
+  {
+    name: 'Tiramisu',
+    description: 'Espresso-soaked ladyfingers, mascarpone, cocoa',
+    price: 7.5,
+    image: { uri: 'https://images.unsplash.com/photo-1612198182425-9c4a2c7356a3?w=800&q=80' },
+  },
+  {
+    name: 'Tiramisu',
+    description: 'Espresso-soaked ladyfingers, mascarpone, cocoa',
+    price: 7.5,
+    image: { uri: 'https://images.unsplash.com/photo-1612198182425-9c4a2c7356a3?w=800&q=80' },
+  },
+];
 
 export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
+    <ThemedView style={styles.container}>
       <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
+        <ThemedText type="title">Resto App With Scroll View</ThemedText>
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
+      <ThemedView style={{ marginTop: 16 }}>
+        <ThemedText type="subtitle">Menu</ThemedText>
+        <ScrollView
+          style={styles.scrollContainer}
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={true}
+        >
+          {menuItems.map((item, index) => (
+            <View key={`${item.name}-${index}`} style={styles.menuItem}>
+              <Image source={item.image} style={styles.menuItemImage} contentFit="cover" />
+              <View style={styles.menuItemBody}>
+                <View style={styles.menuItemHeader}>
+                  <Text style={styles.menuItemName}>{item.name}</Text>
+                  <Text style={styles.menuItemPrice}>${item.price.toFixed(2)}</Text>
+                </View>
+                <Text style={styles.menuItemDescription}>{item.description}</Text>
+              </View>
+            </View>
+          ))}
+        </ScrollView>
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+    </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
+  container: {
+    paddingHorizontal: 16,
+    paddingTop: 16,
+    paddingBottom: 24,
+  },
   titleContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
+    marginBottom: 12,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  scrollContainer: {
+    maxHeight: 520,
+    borderWidth: 1,
+    borderColor: '#ddd',
+    borderRadius: 10,
+    marginTop: 10,
+    backgroundColor: 'transparent',
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  scrollContent: {
+    padding: 12,
+    gap: 10,
+  },
+  menuItem: {
+    flexDirection: 'row',
+    backgroundColor: '#f9f6f1',
+    padding: 10,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#eee',
+    gap: 10,
+  },
+  menuItemImage: {
+    width: 80,
+    height: 80,
+    borderRadius: 8,
+  },
+  menuItemBody: {
+    flex: 1,
+  },
+  menuItemHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 4,
+  },
+  menuItemName: {
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  menuItemPrice: {
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  menuItemDescription: {
+    color: '#5f5f5f',
   },
 });
